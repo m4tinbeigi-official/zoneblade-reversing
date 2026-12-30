@@ -1,0 +1,99 @@
+{
+  "log": {
+    "level": "warn"
+  },
+  "inbounds": [
+    {
+      "type": "mixed",
+      "tag": "in",
+      "listen": "127.0.0.1",
+      "listen_port": 18080
+    }
+  ],
+  "outbounds": [
+    {
+      "type": "selector",
+      "tag": "zb",
+      "outbounds": [
+        "zb-GB",
+        "zb-DE",
+        "zb-US",
+        "zb-JP",
+        "zb-AU"
+      ],
+      "default": "zb-GB"
+    },
+    {
+      "type": "http",
+      "tag": "zb-GB",
+      "server": "gb.gw.zoneblade.com",
+      "server_port": 443,
+      "username": "dummy",
+      "password": "country-GB",
+      "tls": {
+        "enabled": true,
+        "server_name": "gb.gw.zoneblade.com"
+      }
+    },
+    {
+      "type": "http",
+      "tag": "zb-DE",
+      "server": "de.gw.zoneblade.com",
+      "server_port": 443,
+      "username": "dummy",
+      "password": "country-DE",
+      "tls": {
+        "enabled": true,
+        "server_name": "de.gw.zoneblade.com"
+      }
+    },
+    {
+      "type": "http",
+      "tag": "zb-US",
+      "server": "us.gw.zoneblade.com",
+      "server_port": 443,
+      "username": "dummy",
+      "password": "country-US",
+      "tls": {
+        "enabled": true,
+        "server_name": "us.gw.zoneblade.com"
+      }
+    },
+    {
+      "type": "http",
+      "tag": "zb-JP",
+      "server": "jp.gw.zoneblade.com",
+      "server_port": 443,
+      "username": "dummy",
+      "password": "country-JP",
+      "tls": {
+        "enabled": true,
+        "server_name": "jp.gw.zoneblade.com"
+      }
+    },
+    {
+      "type": "http",
+      "tag": "zb-AU",
+      "server": "au.gw.zoneblade.com",
+      "server_port": 443,
+      "username": "dummy",
+      "password": "country-AU",
+      "tls": {
+        "enabled": true,
+        "server_name": "au.gw.zoneblade.com"
+      }
+    }
+  ],
+  "route": {
+    "final": "zb",
+    "rules": [
+      {
+        "ip_is_private": true,
+        "outbound": "direct"
+      },
+      {
+        "action": "sniff"
+      }
+    ]
+  }
+}
