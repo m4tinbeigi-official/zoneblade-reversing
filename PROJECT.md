@@ -1,9 +1,10 @@
 name: zoneblade-reversing
 type: research
 target: ZoneBlade VPN 1.0.13 (Scoritz Limited)
-deliverables:
-  - REVERSE_ENGINEERING.md
-  - ZONEBLADE_SANAEI_OUTBOUND.md
-  - register_device.py
-  - zb_token_refresher.py
-  - out/  (singbox.json, xray-outbounds.json, panel-credentials.txt)
+docs:
+  - README.md                     (short overview)
+  - ZONEBLADE_FULL_ANALYSIS.md    (complete, shareable write-up)
+scripts:
+  - register_device.py            (puzzle + SHA-256 PoW + register)
+  - zb_token_refresher.py         (token rotation + config generation)
+archive/                          (superseded drafts, not published)

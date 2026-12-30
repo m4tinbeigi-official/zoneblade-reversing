@@ -1,4 +1,5 @@
 __pycache__/
+archive/
 out/panel-credentials.txt
 out/singbox.json
 out/xray-outbounds.json

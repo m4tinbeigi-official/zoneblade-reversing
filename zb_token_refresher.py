@@ -16,11 +16,18 @@ CA = __import__("certifi").where() if __import__("importlib.util", fromlist=["x"
 def post(path, body, timeout=20):
     req = urllib.request.Request(API + path, data=json.dumps(body).encode(), method="POST")
     req.add_header("content-type", "application/json")
+    req.add_header("user-agent", "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/143.0.0.0 Safari/537.36")
+    opener = urllib.request.build_opener(urllib.request.ProxyHandler({}),
+                                         urllib.request.HTTPSHandler(context=ssl.create_default_context(cafile=CA)))
     try:
-        with urllib.request.urlopen(req, timeout=timeout, context=ssl.create_default_context(cafile=CA)) as r:
+        with opener.open(req, timeout=timeout) as r:
             return r.status, json.loads(r.read() or b"null")
     except urllib.error.HTTPError as e:
-        return e.code, json.loads(e.read() or b"null")
+        raw = e.read()
+        try:
+            return e.code, json.loads(raw or b"null")
+        except ValueError:
+            return e.code, {"detail": raw.decode("utf-8", "ignore")[:200]}
 
 
 def refresh(rt):
